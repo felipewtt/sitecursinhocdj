@@ -9,35 +9,15 @@ const toggle = document.getElementById('togglePass');
 const lembrar = document.getElementById('lembrar');
 const cargoError = document.getElementById('cargoError');
 
-// Cargos aceitos e página para onde todos vão depois de entrar
 const CARGOS_VALIDOS = ['aluno', 'professor', 'coordenacao'];
 const PAGINA_INICIAL = 'index.html';
-
-// ===== MODO DE TESTE =====
-// true  = simula o servidor (qualquer e-mail/senha válidos entram). Só para testar a tela.
-// false = usa o back-end de verdade. DEIXE false QUANDO O SITE FOR PARA O AR.
-const MODO_TESTE = true;
-
-async function enviarLogin(corpo) {
-  if (MODO_TESTE) {
-    await new Promise((r) => setTimeout(r, 600));
-    return { ok: true, status: 200, json: async () => ({ cargo: corpo.cargo }) };
-  }
-  // ===== TROQUE PELA URL DO SEU BACK-END =====
-  return fetch('/api/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(corpo)
-  });
-}
 
 function cargoSelecionado() {
   const marcado = document.querySelector('input[name="cargo"]:checked');
   return marcado ? marcado.value : '';
 }
 
-// Preenche o e-mail e o cargo se o usuário marcou "Lembrar de mim" antes
-// (nunca guarde a senha no navegador por conta própria)
+
 try {
   const salvo = localStorage.getItem('emailLembrado');
   if (salvo) { emailInput.value = salvo; lembrar.checked = true; }
@@ -47,7 +27,6 @@ try {
   if (radio) radio.checked = true;
 } catch (e) {}
 
-// Mostrar / ocultar senha
 toggle.addEventListener('click', () => {
   const mostrando = senhaInput.type === 'text';
   senhaInput.type = mostrando ? 'password' : 'text';
@@ -55,7 +34,6 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-label', mostrando ? 'Mostrar senha' : 'Ocultar senha');
 });
 
-// Validação dos campos
 function validar() {
   let ok = true;
   const email = emailInput.value.trim();
@@ -95,7 +73,6 @@ function mostrarFeedback(msg, tipo) {
   feedback.className = 'form-feedback ' + tipo;
 }
 
-// Envio do formulário
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   feedback.className = 'form-feedback';
@@ -107,26 +84,12 @@ form.addEventListener('submit', async (e) => {
   const cargo = cargoSelecionado();
 
   try {
-    const resposta = await enviarLogin({
+    const usuario = await Usuarios.autenticar({
       email: emailInput.value.trim(),
-      senha: senhaInput.value,
-      cargo: cargo
+      senha: senhaInput.value
     });
 
-    if (resposta.status === 403) {
-      const dados = await resposta.json().catch(() => ({}));
-      throw new Error(dados.mensagem || 'Você não tem permissão para entrar como ' + cargo + '.');
-    }
-
-    if (!resposta.ok) {
-      const dados = await resposta.json().catch(() => ({}));
-      throw new Error(dados.mensagem || 'E-mail ou senha incorretos.');
-    }
-
-    // O servidor devolve o cargo REAL da conta, e é ele quem manda.
-    // Se for diferente do escolhido na tela, não deixa entrar.
-    const dados = await resposta.json().catch(() => ({}));
-    if (dados.cargo !== cargo) {
+    if (usuario.cargo !== cargo) {
       throw new Error('Esta conta não está cadastrada como ' + cargo + '.');
     }
 
@@ -145,7 +108,7 @@ form.addEventListener('submit', async (e) => {
     setTimeout(() => { window.location.href = PAGINA_INICIAL; }, 1000);
 
   } catch (erro) {
-    mostrarFeedback(erro.message || 'Erro ao conectar. Tente novamente.', 'error');
+    mostrarFeedback(erro.message || 'Não foi possível entrar. Tente novamente.', 'error');
     btn.disabled = false;
     btn.textContent = 'Entrar';
   }

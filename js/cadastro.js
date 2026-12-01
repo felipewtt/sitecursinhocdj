@@ -10,6 +10,9 @@ const emailError = document.getElementById('emailError');
 const senhaError = document.getElementById('senhaError');
 const confirmarError = document.getElementById('confirmarError');
 const termosError = document.getElementById('termosError');
+const cargoError = document.getElementById('cargoError');
+const cargoCampo = document.getElementById('cargoCampo');
+const cargoRadios = document.querySelectorAll('input[name="cargo"]');
 
 const feedback = document.getElementById('feedback');
 const btn = document.getElementById('btnCadastrar');
@@ -18,14 +21,15 @@ const forcaBarra = document.getElementById('forcaBarra');
 const forcaTexto = document.getElementById('forcaTexto');
 
 
-const MODO_TESTE = true;
-
-const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-
-
 const conviteBanner = document.getElementById('conviteBanner');
 const NOMES_CARGO = { professor: 'professor', coordenacao: 'coordenação' };
 const convite = (new URLSearchParams(window.location.search).get('convite') || '').trim();
+let cargoConvite = ''; 
+
+function cargoSelecionado() {
+  const marcado = document.querySelector('input[name="cargo"]:checked');
+  return cargoConvite || (marcado ? marcado.value : '');
+}
 
 function bloquearFormulario(mensagem) {
   conviteBanner.textContent = mensagem;
@@ -35,30 +39,29 @@ function bloquearFormulario(mensagem) {
   form.querySelectorAll('input, button').forEach((el) => (el.disabled = true));
 }
 
-async function verificarConvite() {
-  if (!convite) return; 
+function verificarConvite() {
+  if (!convite) return;
 
   try {
-    const resposta = MODO_TESTE
-      ? { ok: true, json: async () => ({ valido: true, cargo: 'professor' }) }
-      : await fetch('/api/convites/' + encodeURIComponent(convite));
-    const dados = await resposta.json().catch(() => ({}));
-
-    if (!resposta.ok || !dados.valido) {
-      bloquearFormulario(dados.mensagem || 'Este convite é inválido, já foi usado ou expirou. Peça um novo à coordenação.');
-      return;
-    }
+    const dados = Usuarios.buscarConvite(convite);
 
     const cargo = NOMES_CARGO[dados.cargo] || dados.cargo;
     conviteBanner.textContent = 'Você foi convidado para entrar como ' + cargo + '.';
     conviteBanner.classList.add('show');
+
+    cargoConvite = dados.cargo;
+    cargoRadios.forEach((radio) => {
+      radio.checked = radio.value === dados.cargo;
+      radio.disabled = !radio.checked;
+    });
+    cargoCampo.hidden = !Array.from(cargoRadios).some((radio) => radio.checked);
 
     if (dados.email) {
       emailInput.value = dados.email;
       emailInput.readOnly = true;
     }
   } catch (e) {
-    bloquearFormulario('Não foi possível verificar o convite. Tente novamente em instantes.');
+    bloquearFormulario(e.message);
   }
 }
 
@@ -118,8 +121,12 @@ function validar() {
   const senha = senhaInput.value;
   const confirmar = confirmarInput.value;
 
-  [nomeError, emailError, senhaError, confirmarError, termosError].forEach((el) => (el.textContent = ''));
+  [cargoError, nomeError, emailError, senhaError, confirmarError, termosError].forEach((el) => (el.textContent = ''));
   [nomeInput, emailInput, senhaInput, confirmarInput].forEach((el) => el.classList.remove('invalid'));
+
+  if (!cargoSelecionado()) {
+    cargoError.textContent = 'Escolha Aluno ou Professor.'; ok = false;
+  }
 
   if (!nome) {
     erro(nomeInput, nomeError, 'Informe seu nome.'); ok = false;
@@ -159,7 +166,6 @@ function mostrarFeedback(msg, tipo) {
   feedback.className = 'form-feedback ' + tipo;
 }
 
-// Envio do formulário
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   feedback.className = 'form-feedback';
@@ -169,27 +175,13 @@ form.addEventListener('submit', async (e) => {
   btn.textContent = 'Criando conta...';
 
   try {
-    let resposta;
-    if (MODO_TESTE) {
-      await esperar(600);
-      resposta = { ok: true, json: async () => ({}) };
-    } else {
-      resposta = await fetch('/api/cadastro', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nome: nomeInput.value.trim(),
-          email: emailInput.value.trim(),
-          senha: senhaInput.value,
-          convite: convite || undefined 
-        })
-      });
-    }
-
-    if (!resposta.ok) {
-      const dados = await resposta.json().catch(() => ({}));
-      throw new Error(dados.mensagem || 'Não foi possível criar a conta. Tente novamente.');
-    }
+    await Usuarios.cadastrar({
+      nome: nomeInput.value.trim(),
+      email: emailInput.value.trim(),
+      senha: senhaInput.value,
+      cargo: cargoSelecionado(),
+      convite: convite || undefined
+    });
 
     mostrarFeedback('Conta criada com sucesso! ', 'success');
     const linkLogin = document.createElement('a');
@@ -201,7 +193,7 @@ form.addEventListener('submit', async (e) => {
     btn.textContent = 'Conta criada!';
 
   } catch (err) {
-    mostrarFeedback(err.message || 'Erro ao conectar. Tente novamente.', 'error');
+    mostrarFeedback(err.message || 'Não foi possível criar a conta. Tente novamente.', 'error');
     btn.disabled = false;
     btn.textContent = 'Criar conta';
   }
