@@ -1,13 +1,4 @@
-<<<<<<< HEAD
 
-=======
-/* =========================================
-   PÁGINAS DE LOGIN E CADASTRO
-   Cursinho Popular Carolina Maria de Jesus
-========================================= */
-
-/* Configurações gerais */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page,
 .auth-page * {
@@ -25,20 +16,12 @@
 
     font-family: "Montserrat", sans-serif;
 
-<<<<<<< HEAD
     background: rgba(65, 2, 135, 0.07);
-=======
-    background: rgba(140, 31, 172, 0.07);
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
     color: #111111;
 
     -webkit-font-smoothing: antialiased;
 }
 
-<<<<<<< HEAD
-=======
-/* Cartão principal */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .card {
     position: relative;
@@ -50,20 +33,12 @@
 
     background: #ffffff;
 
-<<<<<<< HEAD
     border: 1px solid rgba(65, 2, 135, 0.15);
-=======
-    border: 1px solid rgba(140, 31, 172, 0.15);
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
     border-radius: 4px;
 
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
 }
 
-<<<<<<< HEAD
-=======
-/* Detalhe decorativo do cartão */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .card::before {
     content: "";
@@ -74,19 +49,11 @@
     right: 12px;
     bottom: 12px;
 
-<<<<<<< HEAD
     border: 1px dashed rgba(65, 2, 135, 0.22);
-=======
-    border: 1px dashed rgba(140, 31, 172, 0.22);
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
     pointer-events: none;
 }
 
-<<<<<<< HEAD
-=======
-/* Títulos */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page h1 {
     position: relative;
@@ -116,10 +83,6 @@
     margin: 8px 0 30px;
 }
 
-<<<<<<< HEAD
-=======
-/* Campos do formulário */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .field {
     position: relative;
@@ -172,13 +135,8 @@
 }
 
 .auth-page input:focus {
-<<<<<<< HEAD
     border-color: #410287;
     box-shadow: 0 0 0 3px rgba(65, 2, 135, 0.10);
-=======
-    border-color: #8C1FAC;
-    box-shadow: 0 0 0 3px rgba(140, 31, 172, 0.10);
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 }
 
 .auth-page input.invalid {
@@ -190,10 +148,6 @@
     color: #777777;
 }
 
-<<<<<<< HEAD
-=======
-/* Botão de mostrar senha */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .toggle-pass {
     position: absolute;
@@ -208,11 +162,7 @@
     background: none;
     border: none;
 
-<<<<<<< HEAD
     color: #410287;
-=======
-    color: #8C1FAC;
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
     font-family: "Montserrat", sans-serif;
     font-size: 11px;
@@ -222,16 +172,9 @@
 }
 
 .auth-page .toggle-pass:hover {
-<<<<<<< HEAD
     color: #2a0159;
 }
 
-=======
-    color: #68157f;
-}
-
-/* Mensagens de erro */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .error-msg {
     min-height: 1em;
@@ -242,10 +185,6 @@
     font-size: 11px;
 }
 
-<<<<<<< HEAD
-=======
-/* Seleção de cargo - Login */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .cargos {
     display: grid;
@@ -279,7 +218,6 @@
 }
 
 .auth-page .cargos label:hover {
-<<<<<<< HEAD
     border-color: #410287;
 }
 
@@ -298,23 +236,6 @@
     grid-template-columns: repeat(2, 1fr);
 }
 
-=======
-    border-color: #8C1FAC;
-}
-
-.auth-page .cargos input:checked+label {
-    background: rgba(140, 31, 172, 0.09);
-    border-color: #8C1FAC;
-    color: #8C1FAC;
-}
-
-.auth-page .cargos input:focus-visible+label {
-    outline: 2px solid #8C1FAC;
-    outline-offset: 3px;
-}
-
-/* Linha do login */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .row {
     display: flex;
@@ -343,29 +264,17 @@
 
 .auth-page .row a,
 .auth-page .termos a {
-<<<<<<< HEAD
     color: #410287;
-=======
-    color: #8C1FAC;
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
     text-decoration: none;
     font-weight: 600;
 }
 
 .auth-page .row a:hover,
 .auth-page .termos a:hover {
-<<<<<<< HEAD
     color: #2a0159;
     text-decoration: underline;
 }
 
-=======
-    color: #68157f;
-    text-decoration: underline;
-}
-
-/* Termos de uso - Cadastro */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .termos {
     margin-bottom: 24px;
@@ -385,10 +294,6 @@
     cursor: pointer;
 }
 
-<<<<<<< HEAD
-=======
-/* Indicador de força da senha */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .forca {
     height: 5px;
@@ -417,10 +322,6 @@
     font-size: 11px;
 }
 
-<<<<<<< HEAD
-=======
-/* Banner de convite */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .convite-banner {
     display: none;
@@ -428,21 +329,12 @@
     margin-bottom: 20px;
     padding: 12px;
 
-<<<<<<< HEAD
     border: 1px solid rgba(65, 2, 135, 0.2);
     border-radius: 3px;
 
     background: rgba(65, 2, 135, 0.07);
 
     color: #410287;
-=======
-    border: 1px solid rgba(140, 31, 172, 0.2);
-    border-radius: 3px;
-
-    background: rgba(140, 31, 172, 0.07);
-
-    color: #8C1FAC;
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
     font-size: 12px;
     text-align: center;
 }
@@ -451,10 +343,6 @@
     display: block;
 }
 
-<<<<<<< HEAD
-=======
-/* Botão principal */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page button[type="submit"] {
     position: relative;
@@ -468,11 +356,7 @@
     border: none;
     border-radius: 0;
 
-<<<<<<< HEAD
     background: #410287;
-=======
-    background: #8C1FAC;
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
     color: #ffffff;
 
     font-family: "Montserrat", sans-serif;
@@ -488,11 +372,7 @@
 }
 
 .auth-page button[type="submit"]:hover:not(:disabled) {
-<<<<<<< HEAD
     background: #2a0159;
-=======
-    background: #68157f;
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 }
 
 .auth-page button[type="submit"]:disabled {
@@ -500,10 +380,6 @@
     cursor: not-allowed;
 }
 
-<<<<<<< HEAD
-=======
-/* Feedback do formulário */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .form-feedback {
     display: none;
@@ -537,10 +413,6 @@
     font-weight: 700;
 }
 
-<<<<<<< HEAD
-=======
-/* Links entre Login e Cadastro */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 .auth-page .signup,
 .auth-page .login-link {
@@ -556,29 +428,17 @@
 
 .auth-page .signup a,
 .auth-page .login-link a {
-<<<<<<< HEAD
     color: #410287;
-=======
-    color: #8C1FAC;
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
     font-weight: 700;
     text-decoration: none;
 }
 
 .auth-page .signup a:hover,
 .auth-page .login-link a:hover {
-<<<<<<< HEAD
     color: #2a0159;
     text-decoration: underline;
 }
 
-=======
-    color: #68157f;
-    text-decoration: underline;
-}
-
-/* Responsividade */
->>>>>>> f92b8b0d29ae64e8042c205d60b003187fff5361
 
 @media (max-width: 480px) {
 
