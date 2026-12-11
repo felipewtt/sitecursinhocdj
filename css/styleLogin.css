@@ -1,4 +1,9 @@
+/* =========================================
+   PÁGINAS DE LOGIN E CADASTRO
+   Cursinho Popular Carolina Maria de Jesus
+========================================= */
 
+/* Configurações gerais */
 
 .auth-page,
 .auth-page * {
@@ -16,12 +21,13 @@
 
     font-family: "Montserrat", sans-serif;
 
-    background: rgba(65, 2, 135, 0.07);
+    background: rgba(140, 31, 172, 0.07);
     color: #111111;
 
     -webkit-font-smoothing: antialiased;
 }
 
+/* Cartão principal */
 
 .auth-page .card {
     position: relative;
@@ -33,12 +39,13 @@
 
     background: #ffffff;
 
-    border: 1px solid rgba(65, 2, 135, 0.15);
+    border: 1px solid rgba(140, 31, 172, 0.15);
     border-radius: 4px;
 
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
 }
 
+/* Detalhe decorativo do cartão */
 
 .auth-page .card::before {
     content: "";
@@ -49,11 +56,12 @@
     right: 12px;
     bottom: 12px;
 
-    border: 1px dashed rgba(65, 2, 135, 0.22);
+    border: 1px dashed rgba(140, 31, 172, 0.22);
 
     pointer-events: none;
 }
 
+/* Títulos */
 
 .auth-page h1 {
     position: relative;
@@ -83,6 +91,7 @@
     margin: 8px 0 30px;
 }
 
+/* Campos do formulário */
 
 .auth-page .field {
     position: relative;
@@ -135,8 +144,8 @@
 }
 
 .auth-page input:focus {
-    border-color: #410287;
-    box-shadow: 0 0 0 3px rgba(65, 2, 135, 0.10);
+    border-color: #8C1FAC;
+    box-shadow: 0 0 0 3px rgba(140, 31, 172, 0.10);
 }
 
 .auth-page input.invalid {
@@ -148,6 +157,7 @@
     color: #777777;
 }
 
+/* Botão de mostrar senha */
 
 .auth-page .toggle-pass {
     position: absolute;
@@ -162,7 +172,7 @@
     background: none;
     border: none;
 
-    color: #410287;
+    color: #8C1FAC;
 
     font-family: "Montserrat", sans-serif;
     font-size: 11px;
@@ -172,9 +182,10 @@
 }
 
 .auth-page .toggle-pass:hover {
-    color: #2a0159;
+    color: #68157f;
 }
 
+/* Mensagens de erro */
 
 .auth-page .error-msg {
     min-height: 1em;
@@ -185,6 +196,7 @@
     font-size: 11px;
 }
 
+/* Seleção de cargo - Login */
 
 .auth-page .cargos {
     display: grid;
@@ -218,24 +230,21 @@
 }
 
 .auth-page .cargos label:hover {
-    border-color: #410287;
+    border-color: #8C1FAC;
 }
 
 .auth-page .cargos input:checked+label {
-    background: rgba(65, 2, 135, 0.09);
-    border-color: #410287;
-    color: #410287;
+    background: rgba(140, 31, 172, 0.09);
+    border-color: #8C1FAC;
+    color: #8C1FAC;
 }
 
 .auth-page .cargos input:focus-visible+label {
-    outline: 2px solid #410287;
+    outline: 2px solid #8C1FAC;
     outline-offset: 3px;
 }
 
-.auth-page .cargos--duas {
-    grid-template-columns: repeat(2, 1fr);
-}
-
+/* Linha do login */
 
 .auth-page .row {
     display: flex;
@@ -264,17 +273,18 @@
 
 .auth-page .row a,
 .auth-page .termos a {
-    color: #410287;
+    color: #8C1FAC;
     text-decoration: none;
     font-weight: 600;
 }
 
 .auth-page .row a:hover,
 .auth-page .termos a:hover {
-    color: #2a0159;
+    color: #68157f;
     text-decoration: underline;
 }
 
+/* Termos de uso - Cadastro */
 
 .auth-page .termos {
     margin-bottom: 24px;
@@ -294,6 +304,7 @@
     cursor: pointer;
 }
 
+/* Indicador de força da senha */
 
 .auth-page .forca {
     height: 5px;
@@ -322,6 +333,7 @@
     font-size: 11px;
 }
 
+/* Banner de convite */
 
 .auth-page .convite-banner {
     display: none;
@@ -329,12 +341,12 @@
     margin-bottom: 20px;
     padding: 12px;
 
-    border: 1px solid rgba(65, 2, 135, 0.2);
+    border: 1px solid rgba(140, 31, 172, 0.2);
     border-radius: 3px;
 
-    background: rgba(65, 2, 135, 0.07);
+    background: rgba(140, 31, 172, 0.07);
 
-    color: #410287;
+    color: #8C1FAC;
     font-size: 12px;
     text-align: center;
 }
@@ -343,6 +355,7 @@
     display: block;
 }
 
+/* Botão principal */
 
 .auth-page button[type="submit"] {
     position: relative;
@@ -356,7 +369,7 @@
     border: none;
     border-radius: 0;
 
-    background: #410287;
+    background: #8C1FAC;
     color: #ffffff;
 
     font-family: "Montserrat", sans-serif;
@@ -372,7 +385,7 @@
 }
 
 .auth-page button[type="submit"]:hover:not(:disabled) {
-    background: #2a0159;
+    background: #68157f;
 }
 
 .auth-page button[type="submit"]:disabled {
@@ -380,6 +393,7 @@
     cursor: not-allowed;
 }
 
+/* Feedback do formulário */
 
 .auth-page .form-feedback {
     display: none;
@@ -413,6 +427,7 @@
     font-weight: 700;
 }
 
+/* Links entre Login e Cadastro */
 
 .auth-page .signup,
 .auth-page .login-link {
@@ -428,17 +443,18 @@
 
 .auth-page .signup a,
 .auth-page .login-link a {
-    color: #410287;
+    color: #8C1FAC;
     font-weight: 700;
     text-decoration: none;
 }
 
 .auth-page .signup a:hover,
 .auth-page .login-link a:hover {
-    color: #2a0159;
+    color: #68157f;
     text-decoration: underline;
 }
 
+/* Responsividade */
 
 @media (max-width: 480px) {
 

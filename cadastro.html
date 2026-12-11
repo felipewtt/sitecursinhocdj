@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
 
+  <!-- CSS das páginas de autenticação -->
   <link rel="stylesheet" href="css/styleLogin.css">
 </head>
 
@@ -23,18 +24,6 @@
     <div class="convite-banner" id="conviteBanner" role="status"></div>
 
     <form id="cadastroForm" novalidate>
-      <div class="field" id="cargoCampo">
-        <label id="cargoLabel">Cadastrar como</label>
-        <div class="cargos cargos--duas" role="radiogroup" aria-labelledby="cargoLabel">
-          <input type="radio" name="cargo" id="cargoAluno" value="aluno">
-          <label for="cargoAluno">Aluno</label>
-
-          <input type="radio" name="cargo" id="cargoProfessor" value="professor">
-          <label for="cargoProfessor">Professor</label>
-        </div>
-        <div class="error-msg" id="cargoError"></div>
-      </div>
-
       <div class="field">
         <label for="nome">Nome</label>
         <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name">
@@ -82,8 +71,7 @@
     <p class="login-link">Já tem conta? <a href="login.html">Entrar</a></p>
   </main>
 
-  <script src="js/usuarios.js"></script>
-  <script src="js/cadastro.js"></script>
+  <script src="cadastro.js"></script>
 </body>
 
 </html>

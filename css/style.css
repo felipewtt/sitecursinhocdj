@@ -4836,3 +4836,16 @@ ol {
   opacity: 1;
   margin-bottom: 0;
 }
+
+.footer__newslatter p a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.header__logo {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  margin-left: 0;
+}
