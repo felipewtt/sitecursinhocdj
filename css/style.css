@@ -4849,3 +4849,26 @@ ol {
   transform: translateX(-50%);
   margin-left: 0;
 }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #8C1FAC;
+  outline-offset: 2px;
+}
+
+/* na barra roxa e no rodapé escuro, o contorno é branco */
+.header__menu a:focus-visible,
+.footer a:focus-visible,
+.copyright a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* abre a lista de disciplinas também pelo teclado */
+.header__menu ul li:focus-within .dropdown {
+  top: 62px;
+  opacity: 1;
+  visibility: visible;
+}
