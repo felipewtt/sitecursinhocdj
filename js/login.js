@@ -9,10 +9,11 @@ const toggle = document.getElementById('togglePass');
 const lembrar = document.getElementById('lembrar');
 const cargoError = document.getElementById('cargoError');
 
-// Cargos aceitos e página para onde todos vão depois de entrar
-const CARGOS_VALIDOS = ['aluno', 'professor', 'coordenacao'];
-const PAGINA_INICIAL = 'index.html';
+// quem já está logado vai direto para a área do aluno (js/auth.js)
+Auth.redirecionarSeLogado();
 
+// Cargos aceitos e página para onde todos vão depois de entrar
+const CARGOS_VALIDOS = ['aluno', 'professor'];
 // ===== MODO DE TESTE =====
 // true  = simula o servidor (qualquer e-mail/senha válidos entram). Só para testar a tela.
 // false = usa o back-end de verdade. DEIXE false QUANDO O SITE FOR PARA O AR.
@@ -20,8 +21,12 @@ const MODO_TESTE = true;
 
 async function enviarLogin(corpo) {
   if (MODO_TESTE) {
-    await new Promise((r) => setTimeout(r, 600));
-    return { ok: true, status: 200, json: async () => ({ cargo: corpo.cargo }) };
+    try {
+      const usuario = await Usuarios.autenticar({ email: corpo.email, senha: corpo.senha });
+      return { ok: true, status: 200, json: async () => usuario };
+    } catch (e) {
+      return { ok: false, status: 401, json: async () => ({ mensagem: e.message }) };
+    }
   }
   // ===== TROQUE PELA URL DO SEU BACK-END =====
   return fetch('/api/login', {
@@ -45,7 +50,7 @@ try {
   const cargoSalvo = localStorage.getItem('cargoLembrado');
   const radio = cargoSalvo && document.querySelector('input[name="cargo"][value="' + cargoSalvo + '"]');
   if (radio) radio.checked = true;
-} catch (e) {}
+} catch (e) { }
 
 // Mostrar / ocultar senha
 toggle.addEventListener('click', () => {
@@ -139,10 +144,18 @@ form.addEventListener('submit', async (e) => {
         localStorage.removeItem('emailLembrado');
         localStorage.removeItem('cargoLembrado');
       }
-    } catch (e) {}
+    } catch (e) { }
+
+    // cria a sessão (js/auth.js) e leva a pessoa à área dela
+    const emailLogin = emailInput.value.trim();
+    const sessao = Auth.entrar({
+      nome: dados.nome || emailLogin.split('@')[0],
+      email: emailLogin,
+      perfil: dados.cargo
+    }, lembrar.checked);
 
     mostrarFeedback('Login realizado com sucesso! Redirecionando...', 'success');
-    setTimeout(() => { window.location.href = PAGINA_INICIAL; }, 1000);
+    setTimeout(() => { window.location.replace(Auth.url(Auth.painel(sessao.perfil))); }, 800);
 
   } catch (erro) {
     mostrarFeedback(erro.message || 'Erro ao conectar. Tente novamente.', 'error');

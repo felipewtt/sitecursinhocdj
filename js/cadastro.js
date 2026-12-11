@@ -17,6 +17,7 @@ const toggles = document.querySelectorAll('.toggle-pass');
 const forcaBarra = document.getElementById('forcaBarra');
 const forcaTexto = document.getElementById('forcaTexto');
 
+Auth.redirecionarSeLogado();
 
 const MODO_TESTE = true;
 
@@ -24,7 +25,7 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 
 const conviteBanner = document.getElementById('conviteBanner');
-const NOMES_CARGO = { professor: 'professor', coordenacao: 'coordenação' };
+const NOMES_CARGO = { professor: 'professor' };
 const convite = (new URLSearchParams(window.location.search).get('convite') || '').trim();
 
 function bloquearFormulario(mensagem) {
@@ -36,13 +37,26 @@ function bloquearFormulario(mensagem) {
 }
 
 async function verificarConvite() {
-  if (!convite) return; 
+  if (!convite) return;
 
   try {
-    const resposta = MODO_TESTE
-      ? { ok: true, json: async () => ({ valido: true, cargo: 'professor' }) }
-      : await fetch('/api/convites/' + encodeURIComponent(convite));
-    const dados = await resposta.json().catch(() => ({}));
+    let resposta;
+    if (MODO_TESTE) {
+      let c;
+      try { c = Usuarios.buscarConvite(convite); }
+      catch (e) { bloquearFormulario(e.message); return; }
+      resposta = { ok: true, json: async () => ({ valido: true, cargo: c.cargo, email: c.email }) };
+    } else {
+      resposta = await fetch('/api/convites/' + encodeURIComponent(convite));
+    }
+    const dados = await Usuarios.cadastrar({
+      nome: nomeInput.value.trim(),
+      email: emailInput.value.trim(),
+      senha: senhaInput.value,
+      cargo: 'aluno',
+      convite: convite || undefined
+    });
+    resposta = { ok: true, json: async () => ({}) };
 
     if (!resposta.ok || !dados.valido) {
       bloquearFormulario(dados.mensagem || 'Este convite é inválido, já foi usado ou expirou. Peça um novo à coordenação.');
@@ -81,7 +95,7 @@ function calcularForca(senha) {
   if (/[a-z]/.test(senha) && /[A-Z]/.test(senha)) pontos++;
   if (/\d/.test(senha)) pontos++;
   if (/[^A-Za-z0-9]/.test(senha)) pontos++;
-  return pontos; 
+  return pontos;
 }
 
 senhaInput.addEventListener('input', () => {
@@ -171,7 +185,13 @@ form.addEventListener('submit', async (e) => {
   try {
     let resposta;
     if (MODO_TESTE) {
-      await esperar(600);
+      await Usuarios.cadastrar({
+        nome: nomeInput.value.trim(),
+        email: emailInput.value.trim(),
+        senha: senhaInput.value,
+        cargo: 'aluno',
+        convite: convite || undefined
+      });
       resposta = { ok: true, json: async () => ({}) };
     } else {
       resposta = await fetch('/api/cadastro', {
@@ -181,7 +201,7 @@ form.addEventListener('submit', async (e) => {
           nome: nomeInput.value.trim(),
           email: emailInput.value.trim(),
           senha: senhaInput.value,
-          convite: convite || undefined 
+          convite: convite || undefined
         })
       });
     }

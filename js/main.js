@@ -74,6 +74,11 @@
             .find('.conta-menu__botao').attr('aria-expanded', 'false');
     });
 
+    // ajusta o menu conforme a pessoa esteja logada ou não (js/auth.js)
+    if (window.Auth) {
+        Auth.ajustarCabecalho();
+    }
+
     /*------------------
         Navigation
     --------------------*/

@@ -9,6 +9,14 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Temas de Redação | Cursinho Carolina Maria de Jesus</title>
 
+    <style>
+        html:not(.auth-ok) body {
+            visibility: hidden;
+        }
+    </style>
+    <script src="../js/auth.js"></script>
+    <script>if (Auth.exigirLogin()) { document.documentElement.classList.add('auth-ok'); }</script>
+
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
