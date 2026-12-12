@@ -4872,3 +4872,79 @@ textarea:focus-visible {
   opacity: 1;
   visibility: visible;
 }
+
+/*---------------------
+  Cronograma semanal
+-----------------------*/
+.cronograma__info {
+  max-width: 640px;
+  margin: -10px auto 35px;
+  color: #444444;
+  font-size: 16px;
+  text-align: center;
+}
+
+.cronograma__tabela {
+  overflow-x: auto;
+}
+
+.cronograma__tabela:focus-visible {
+  outline: 2px solid #8C1FAC;
+  outline-offset: 2px;
+}
+
+.cronograma__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.cronograma__table th,
+.cronograma__table td {
+  padding: 18px 14px;
+  border: 1px solid #e8d5ee;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cronograma__table thead th {
+  background: #8C1FAC;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cronograma__table thead th span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cronograma__table tbody th {
+  position: sticky;
+  left: 0;
+  background: #f6ebf9;
+  color: #111111;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cronograma__table td {
+  color: #111111;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cronograma__table td.cronograma__intervalo {
+  background: #fafafa;
+  color: #666666;
+  font-style: italic;
+  font-weight: 500;
+}
