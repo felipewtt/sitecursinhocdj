@@ -49,13 +49,7 @@ async function verificarConvite() {
     } else {
       resposta = await fetch('/api/convites/' + encodeURIComponent(convite));
     }
-    const dados = await Usuarios.cadastrar({
-      nome: nomeInput.value.trim(),
-      email: emailInput.value.trim(),
-      senha: senhaInput.value,
-      cargo: 'aluno',
-      convite: convite || undefined
-    });
+    const dados = await resposta.json().catch(() => ({}));
     resposta = { ok: true, json: async () => ({}) };
 
     if (!resposta.ok || !dados.valido) {

@@ -95,5 +95,23 @@ const Usuarios = (() => {
     return { nome: usuario.nome, cargo: usuario.cargo };
   }
 
+  // Cria uma conta de professor no navegador na primeira vez que a página carrega.
+  const CRIAR_PROFESSOR_TESTE = true;
+  const PROFESSOR_TESTE = { nome: 'Professor Teste', email: 'professor@teste.com', senha: 'Teste1234' };
+
+  async function criarProfessorTeste() {
+    if (!CRIAR_PROFESSOR_TESTE || buscar(PROFESSOR_TESTE.email)) return;
+    const sal = aleatorio();
+    const hash = await gerarHash(PROFESSOR_TESTE.senha, sal);
+    gravar(CHAVE_USUARIOS, [...ler(CHAVE_USUARIOS), {
+      nome: PROFESSOR_TESTE.nome,
+      email: PROFESSOR_TESTE.email,
+      cargo: 'professor',
+      sal,
+      hash
+    }]);
+  }
+  criarProfessorTeste().catch(() => { });
+
   return { cadastrar, autenticar, criarConvite, buscarConvite };
 })();

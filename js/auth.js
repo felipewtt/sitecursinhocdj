@@ -1,4 +1,9 @@
-
+/*  auth.js — controle de acesso do site
+    Cursinho Popular Carolina Maria de Jesus
+ 
+    MODO_TESTE = true  →  a "sessão" é SIMULADA no navegador. Serve só para o
+    protótipo e para a apresentação: não protege nada de verdade.
+*/
 (function (global) {
     'use strict';
 
@@ -161,6 +166,17 @@
             liSair.appendChild(aSair);
 
             lista.appendChild(liPainel);
+
+            // só professores veem o atalho para gerar convites
+            if (s.perfil === 'professor') {
+                var liConvite = document.createElement('li');
+                var aConvite = document.createElement('a');
+                aConvite.href = url('convites.html');
+                aConvite.textContent = 'Convidar professor';
+                liConvite.appendChild(aConvite);
+                lista.appendChild(liConvite);
+            }
+
             lista.appendChild(liSair);
         });
 
